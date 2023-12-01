@@ -7,7 +7,7 @@ Each time we need to display something, we write in this screen buffer, as if it
           
 ## Parameters:
 This function needs to define a bss variable ('ScreenBufferSegment resw 1') to store the adress' segment of the screen buffer.
-This function needs to include the .
+This function needs to include the Heap Library.
 After this function had beeen executed, at the very beginning, the segment new destination to display something is not 0xA000 anymore, but '[ScreenBufferSegment]'.
 
 ## Return Type
@@ -44,7 +44,7 @@ None
 
 ## Test Cases
 call SetVideoMode
-call ScreenBuffer
+call BuildScreenBuffer
 call ClearScreen -> modify the value of 'al' to have a special color
 call UpdateScreen
 
