@@ -1,22 +1,21 @@
-
 ## Function Name
-BuildScreenBuffer
+BackgroundBufferSegment
 
 ## Description
-This function serves to allocate in the heap (part of memory out of code and data segment), a virtual video memory, the screen buffer. 
-Each time we need to display something, we write in this screen buffer, as if it were the video memory, and once all the modification of the loop are done , we update the real display by copying quickly the screen buffer into the video memory, for each frame.
+This function serves to allocate in the heap (part of memory out of code and data segment), a virtual video memory, the background buffer. The background buffer stores the background (a kind of screen buffer where there is only the background, with pellets).
+This buffer is dynamic, because, the pellets and gums are updated in it, following the progression of pacman.
+Each time we need to restore the background after the passage of a ghost, we read in this buffer to overwrite the ghost with the right background (pellet or not).
           
 ## Parameters:
-This function needs to define a bss variable ('ScreenBufferSegment resw 1') to store the adress' segment of the screen buffer.
-This function needs to include the .
-After this function had beeen executed, at the very beginning, the segment new destination to display something is not 0xA000 anymore, but '[ScreenBufferSegment]'.
+This function needs to define a bss variable ('BackgroundBufferSegment resw 1') to store the adress' segment of the background buffer.
+This function needs to include the heap library.
 
 ## Return Type
 This function doesn't return anything.
-Even if this function overwrite ax and bx, as it is called at the very beginning, it doesn't matter at all.
+Even if this function overwrite ax and bx, as it is called at the very beginning, just after the building of the screen buffer, it doesn't matter at all.
 
 ## Usage Example:
-An example were we display something (black color on all the screen)
+An example were we clear a ghost , reading the background
 ```
 ClearScreen:
       ;clear the screen by filling it with a unique color (stored in al)
