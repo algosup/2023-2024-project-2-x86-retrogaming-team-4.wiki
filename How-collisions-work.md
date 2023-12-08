@@ -140,7 +140,7 @@ None
 - Try to go into a inner corner and if Pac-Man stops, the program is functional.
 
 #### Additional Documentation:
-- [Include links to any related documents, diagrams, or external references that aid in understanding or modifying the function.]
+None
 
 #### Author:
 Maxime THIZEAU
