@@ -1,4 +1,4 @@
-# Pac-Man Clone Game Wiki!
+# Pac-Man Clone Game Wiki! 
 This GitHub repository houses the source code for the Pac-Man clone project, including the assembly language code and documentations. It serves as the primary location for issue tracking related to the project. 
 
 If you encounter any issues or wish to report a problem, please open an issue on GitHub using the bug report template. 
