@@ -1,7 +1,6 @@
 ### Function Name: isColliding
 
 #### Description:
-[Provide a brief overview of the function, explaining its purpose and functionality.]
 This function aims to see if there is a collision with a wall in front of Pac-Man, in the case where there is a collision then Pac-Man stop.
 It basically calculate the 4 corners of the tile where Pac-Man is before putting the coordinates of the first corner in an other variable (here checkedCornerX and checkedCornerY). The function then call for isWall which call for a subfunction named getTileAbsPos. It finds the Y position by : 
 - change the Y position in pixels by a Y position in tiles by dividing by 8 (width of a tile in pixel)(here we use shr 3)
