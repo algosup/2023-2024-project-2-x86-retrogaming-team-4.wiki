@@ -2,9 +2,15 @@
 BackgroundBufferSegment
 
 ## Description
-This function serves to allocate in the heap (part of memory out of code and data segment), a virtual video memory, the background buffer. The background buffer stores the background (a kind of screen buffer where there is only the background, with pellets).
-This buffer is dynamic, because, the pellets and gums are updated in it, following the progression of pacman.
-Each time we need to restore the background after the passage of a ghost, we read in this buffer to overwrite the ghost with the right background (pellet or not).
+This function uses heap memory allocation which enables the creation of a background buffer. This background buffer can be assimilated to a virtual video memory. (The heap is a part of memory out of code and data segment which is on top of the stack). The background buffer stores an editable copy of the background.
+
+The background contains:
+
+- The maze layout
+- The pellets & power pellets which can be dynamically updated and removed
+
+This can be considered as a sub-layer of the screen buffer.
+Each time we need to restore the background after the passage of a ghost, we read in this buffer to overwrite the ghost with the right background.
           
 ## Parameters:
 This function needs to define a bss variable ('BackgroundBufferSegment resw 1') to store the adress' segment of the background buffer.
@@ -15,7 +21,7 @@ This function doesn't return anything.
 Even if this function overwrite ax and bx, as it is called at the very beginning, just after the building of the screen buffer, it doesn't matter at all.
 
 ## Usage Example:
-An example were we clear a ghost , reading the background buffer
+An example where we clear a ghost , reading the background buffer
 
 ```
     ;need to define the y position in ax, and x position in bx
@@ -54,10 +60,7 @@ An example were we clear a ghost , reading the background buffer
 
 ## Important Notes
 
-Call this function once , needed to clear a ghost
-
-## Modifications History
-None
+You only need to call this function once at the beginning of the program. This function is also needed to clear the ghosts in the rest of the program.
 
 ## Test Cases
 call SetVideoMode
@@ -74,10 +77,7 @@ mov ax, [y_PinkyPosition]
 mov bx, [x_PinkyPosition]
 call ClearSprite
 
-if there is no Pinky on the screen : you used well the background buffer (so, well built) to restore the background on Pinky.
-
-## Additional Documentation:
-None
+If there is no Pinky on the screen : you used well the background buffer (so, well built) to restore the background on Pinky.
 
 ## Author:
-@benoitdekeyn , developper
+Benoît DE KEYN
