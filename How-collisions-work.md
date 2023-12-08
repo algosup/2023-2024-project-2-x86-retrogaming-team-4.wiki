@@ -15,31 +15,132 @@ Else the program return nothing and start again but with the second corner and s
 If none of the four corners return isCollid then PacMan can move.
 
 #### Parameters:
-- [List and describe each parameter the function accepts. Include data types, constraints, and any other relevant information.]
+- pacManNextPosX : word, keep the next X position of Pac-Man, should be done before anything
+- pacManNextPosY : word, keep the next X position of Pac-Man, should be done before anything
+
+- corner0X : word, X position of the first tile where Pac-Man is draw
+- corner0Y : word, Y position of the first tile where Pac-Man is draw
+- corner1X : word, X position of the second tile where Pac-Man is draw
+- corner1Y : word, Y position of the second tile where Pac-Man is draw
+- corner2X : word, X position of the third tile where Pac-Man is draw
+- corner2Y : word, Y position of the third tile where Pac-Man is draw
+- corner3X : word, X position of the forth tile where Pac-Man is draw
+- corner3Y : word, Y position of the forth tile where Pac-Man is draw
+
+- checkedCornerX : word, keep the X value from one of the corner during 1 loop
+- checkedCornerY : word, keep the Y value from one of the corner during 1 loop
+- SCREEN_WIDTH : constant equal to 320, the width of the screen
+- tileAbsPos : word, keep the exact offset (absolute position) of the tile the corner is
+- mazeModel : table of bytes, where the maze is define, each bytes equal to a tile
+- isCollid : Boolean, 1 if collisions, either it's 0
+
+- strcPacMan + velocityX : word in a structure, how many pixel(s) Pac-Man will move in the X abscissa 
+- strcPacMan + velocityY : word in a structure, how many pixel(s) Pac-Man will move in the X abscissa 
 
 #### Return Type:
-[Specify the data type that the function returns. If the function doesn't return a value, mention it explicitly.]
+This function return a Boolean in the variable isCollid and can set the value of [strcPacMan + velocityX] and [strcPacMan + velocityY] to 0
 
 #### Usage Example:
-```[Specify the programming language, e.g., C++]
-// Provide a code snippet demonstrating how to use the function with sample inputs.
+```[Asm x86 16bits]
+    isColliding:
+        call getCorners
+        ; Set corner to check
+        mov ax, [corner0X]
+        mov bx, [corner0Y]
+        mov [checkedCornerX], ax
+        mov [checkedCornerY], bx
+        call isWall
+        cmp byte[isCollid], 1
+        je .collision
+
+        mov ax, [corner1X]
+        mov bx, [corner1Y]
+        mov [checkedCornerX], ax
+        mov [checkedCornerY], bx
+        call isWall
+        cmp byte[isCollid], 1
+        je .collision
+
+        ret
+
+        .collision:
+        call stopPackMan
+    
+        ret
+
+    
+    ; Get the corner of the PacMan tile
+    getCorners:
+        mov bx, [pacManNextPosX]
+        add bx, 4
+        mov [corner0X], bx
+        mov ax, [pacManNextPosY]
+        add ax, 4
+        mov [corner0Y], ax
+
+        mov bx, [pacManNextPosX]
+        add bx, 4
+        mov [corner1X], bx
+        mov ax, [pacManNextPosY]
+        add ax, 11
+        mov [corner1Y], ax
+
+        ret
+
+
+    ; Get absolute position of tile
+    ; Param: checkedCornerX, checkedCornerY
+    ; Return: tileAbsPos
+    getTileAbsPos:
+        mov ax, [checkedCornerY]
+        shr ax, 3
+        mov bx, SCREEN_WIDTH/8
+        mul bx
+        mov [tileAbsPos], ax
+
+        mov ax, [checkedCornerX]
+        shr ax, 3
+        add [tileAbsPos], ax
+        ret
+
+    ; Check if the tile is a wall
+    isWall:
+        ;Get the tile's absolute position
+        call getTileAbsPos
+
+        ;Read the chosen tile in the maze table
+        mov si, MazeModel
+        add si, [tileAbsPos]
+        
+        ;compare all the differents wall's sprites and return is collided if the compare is equal
+        cmp byte[si], 0x01
+        jne .not1
+        mov byte[isCollid], 1
+        ret
+        .not1:       
+        ret
+
+    stopPackMan:
+        mov word [strcPacMan + velocityX], 0
+        mov word [strcPacMan + velocityY], 0
+        mov byte[isCollid], 0x00
+        ret
 ```
+In this case the program will check the corners 0 and 1 then compare if the modelMaze if the next tile is the one whose number is 0x01, if there is a collision Pac-Man stop else nothing happen.
 
 #### Important Notes:
-- [Include any crucial details or considerations that developers should be aware of when using or modifying this function.]
+You need to be aware of the size of the tiles, else the calculus could not return the good absolute position.
 
 #### Modifications History:
-- [Log any changes made to the function, including dates, reasons for modification, and the developer responsible.]
+None
 
 #### Test Cases:
-- [List test cases to ensure the function behaves as expected under various scenarios.]
+- Try to go into a wall and if Pac-Man stops, the program is functional.
+- Try to go into a outer corner and if Pac-Man stops, the program is functional.
+- Try to go into a inner corner and if Pac-Man stops, the program is functional.
 
 #### Additional Documentation:
 - [Include links to any related documents, diagrams, or external references that aid in understanding or modifying the function.]
 
 #### Author:
-[Specify the name of the developer or team responsible for this function.]
-
----
-
-**Note:** Please ensure that this documentation is kept up-to-date with any changes made to the function. It serves as a valuable resource for developers working on the project.
+Maxime THIZEAU
