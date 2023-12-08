@@ -2,17 +2,26 @@
 BuildScreenBuffer
 
 ## Description
-This function serves to allocate in the heap (part of memory out of code and data segment), a virtual video memory, the screen buffer. 
-Each time we need to display something, we write in this screen buffer, as if it were the video memory, and once all the modification of the loop are done , we update the real display by copying quickly the screen buffer into the video memory, for each frame.
-          
+This function uses heap memory allocation which enables the creation of a screen buffer. This screen buffer can be assimilated to a virtual video memory copy. (The heap is a part of memory out of code and data segment which is on top of the stack).
+
+This is used as a pre-version of the video memory, we write all the data in the screen buffer. Once all the data has been included in the screen buffer, we copy its content to the video memory. This content copy is done once for each frame.
+
+The data opbjects contained in the screen buffer are the following:
+
+- Background buffer content
+   - Maze layout
+   - Pellets
+- Ghosts and Pac-Man
+- Score, Lives & Non-related gameplay elements
+
 ## Parameters:
 This function needs to define a bss variable ('ScreenBufferSegment resw 1') to store the adress' segment of the screen buffer.
 This function needs to include the Heap Library.
-After this function had beeen executed, at the very beginning, the segment new destination to display something is not 0xA000 anymore, but '[ScreenBufferSegment]'.
+This function needs to be executed at the very beginning. After its execution, the new destination to display something is no more at the adress segment 0xA000, but instead is now at the '[ScreenBufferSegment]'.
 
 ## Return Type
 This function doesn't return anything.
-Even if this function overwrite ax and bx, as it is called at the very beginning, it doesn't matter at all.
+Even if this function overwrites ax and bx, as it is called at the very beginning, it doesn't matter at all.
 
 ## Usage Example:
 An example were we display something (black color on all the screen)
@@ -39,19 +48,13 @@ And then, to update the screen, you just call the function 'UpdateScreen'
 
 Call this function once , before dispalying anything.
 
-## Modifications History
-None
-
 ## Test Cases
 call SetVideoMode
 call BuildScreenBuffer
 call ClearScreen -> modify the value of 'al' to have a special color
 call UpdateScreen
 
-if you see the screen filed by this special color : you used well the screen buffer, which had been well built.
-
-## Additional Documentation:
-None
+If you see the screen filled by the provided color, you used well the screen buffer and there are no bugs.
 
 ## Author:
-@benoitdekeyn , developper
+Benoît DE KEYN
