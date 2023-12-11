@@ -1,6 +1,8 @@
-### Function name: Keyboard buffer
+### Function name: 
+Keyboard buffer
 
-### Description: This function improves the [Keyboard code](https://github.com/algosup/2023-2024-project-2-x86-retrogaming-team-4/wiki/Read-Keyboard). It implements a buffer when a key is input. It allows the player to move more efficiently around the maze. The key input is kept in memory when a key is pressed. Then, thanks to the collision system, Pac-Man will move in the input direction only when possible.
+### Description: 
+This function improves the [Keyboard code](https://github.com/algosup/2023-2024-project-2-x86-retrogaming-team-4/wiki/Read-Keyboard). It implements a buffer when a key is input. It allows the player to move more efficiently around the maze. The key input is kept in memory when a key is pressed. Then, thanks to the collision system, Pac-Man will move in the input direction only when possible.
 This function is based on the same model as the [collision code](https://github.com/algosup/2023-2024-project-2-x86-retrogaming-team-4/wiki/How-collisions-work).
 
 ### Parameters:
