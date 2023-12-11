@@ -9,6 +9,10 @@ It basically calculate the 4 corners of the tile where Pac-Man is before putting
 - change the X position in pixels by a X position in tiles by dividing by 8 (width of a tile in pixel)(here we use shr 3)
 - adding the X position to tileAbsPos to have the exact offset (Y*WIDTH+X)
 
+We do this because Pac-Man is a 16*16 pixels sprite and that we compare tiles which are 8 by 8 pixels. Here is a schema for a better comprehension.
+
+<img width="390" alt="image" src="https://github.com/algosup/2023-2024-project-2-x86-retrogaming-team-4/assets/145995586/a35dabee-90b4-4e42-965f-99f17cea1b76">
+
 Next isWall read the table at the exact offset then it compares the value obtained with all the wall's sprites predefined (here 0x01 to 0x0C). If a comparaison is true it turn the variable iscollid to 1 and jump to a private label in the main function called stopPacMan who set the velocity of Pac-Man at 0 in X and Y. 
 Else the program return nothing and start again but with the second corner and so on.
 If none of the four corners return isCollid then PacMan can move.
